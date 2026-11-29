@@ -1,0 +1,16 @@
+{
+  "python_tests_passed": 21,
+  "dbt_models": 6,
+  "dbt_tests_passed": 18,
+  "dbt_integration_checks_passed": 16,
+  "browser_checks_passed": 17,
+  "public_cohort_rows": 485719,
+  "screenshots": 8,
+  "broken_local_links": [],
+  "screenshot_hashes_verified": true,
+  "public_incremental_full_refresh_equal": true,
+  "no_cloud_deployment": true,
+  "data_kind": "Actual Calgary2025 cohort; recovery inputs explicitly isolated test fixtures.",
+  "recording_duration_seconds": 14.36,
+  "recording_bytes": 977829
+}

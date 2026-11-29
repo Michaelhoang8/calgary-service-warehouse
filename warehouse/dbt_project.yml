@@ -1,0 +1,16 @@
+name: calgary_service_warehouse
+version: '1.0.0'
+config-version: 2
+profile: calgary_service_warehouse
+model-paths: [models]
+test-paths: [tests]
+target-path: target
+clean-targets: [target, dbt_packages]
+models:
+  calgary_service_warehouse:
+    staging:
+      +materialized: view
+    dimensions:
+      +materialized: table
+    marts:
+      +materialized: table

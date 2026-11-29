@@ -1,0 +1,27 @@
+{
+  "result": "pass",
+  "source_kind": "Actual complete downloaded2025 cohort",
+  "fingerprints": {
+    "fct_requests": {
+      "rows": 485719,
+      "sha256": "3a216203d96d982aab1b0840a628bf082b2df2f029d0e5de0a0ef6856ddd8b9a"
+    },
+    "mart_service_month": {
+      "rows": 4651,
+      "sha256": "ead75e1d983b44170644308c22af01d416cf3c9db9024882960201fad7703141"
+    },
+    "mart_community": {
+      "rows": 315,
+      "sha256": "e439866b9ce195ee20073f1424614c61ad25ed2331a114303f60ade02403c9ce"
+    }
+  },
+  "checks": [
+    "Exact replay preserves fact grain",
+    "Incremental and full refresh yield identical fact and mart fingerprints"
+  ],
+  "measured_local_seconds": {
+    "incremental_replay_and_dbt": 5.736,
+    "full_refresh_and_dbt": 5.931
+  },
+  "timing_note": "One local run including ingestion checks, dbt startup, transformations, tests and exports. Not a throughput benchmark or cloud cost claim."
+}

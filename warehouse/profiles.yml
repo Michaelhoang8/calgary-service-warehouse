@@ -1,0 +1,8 @@
+calgary_service_warehouse:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('WAREHOUSE_PATH', '../runtime/warehouse.duckdb') }}"
+      schema: analytics
+      threads: 4

@@ -1,0 +1,77 @@
+{
+  "provider": "The City of Calgary",
+  "dataset": "311 Service Requests",
+  "catalogue_url": "https://data.calgary.ca/Services-and-Amenities/311-Service-Requests/iahh-g8bj",
+  "licence_url": "https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa",
+  "metadata_url": "https://data.calgary.ca/api/views/iahh-g8bj.json",
+  "cohort_predicate": "requested_date >= '2025-01-01T00:00:00' AND requested_date < '2026-01-01T00:00:00'",
+  "retrieval_started_utc": "2026-11-29T03:09:12.608943+00:00",
+  "retrieval_finished_utc": "2026-11-29T03:11:09.911264+00:00",
+  "publisher_rows_updated_at_before": 1795888858,
+  "publisher_rows_updated_at_after": 1795888858,
+  "source_count_before": 485719,
+  "source_count_after": 485719,
+  "downloaded_rows": 485719,
+  "unique_request_ids": 485719,
+  "fields": [
+    "service_request_id",
+    "requested_date",
+    "updated_date",
+    "closed_date",
+    "status_description",
+    "source",
+    "service_name",
+    "agency_responsible",
+    "comm_code",
+    "comm_name"
+  ],
+  "pages": [
+    {
+      "file": "data/raw/calgary-311-2025-6646ad71673d7f4a712e4328466c923f96d881eaaa578ac70e82288835301bdf.csv.gz",
+      "request_url": "https://data.calgary.ca/resource/iahh-g8bj.csv?%24select=service_request_id%2Crequested_date%2Cupdated_date%2Cclosed_date%2Cstatus_description%2Csource%2Cservice_name%2Cagency_responsible%2Ccomm_code%2Ccomm_name&%24where=requested_date+%3E%3D+%272025-01-01T00%3A00%3A00%27+AND+requested_date+%3C+%272026-01-01T00%3A00%3A00%27&%24order=service_request_id+ASC&%24limit=100000",
+      "rows": 100000,
+      "first_id": "25-00000001",
+      "last_id": "25-00213071",
+      "response_sha256": "6646ad71673d7f4a712e4328466c923f96d881eaaa578ac70e82288835301bdf",
+      "compressed_sha256": "70b0a0b94b45f48327592638959bdcb5a9cc7f8ba5f7e25bde37a3507a8830ef"
+    },
+    {
+      "file": "data/raw/calgary-311-2025-a5b9136eeaab6888d293bf8c3cb811569b504da8a37e2b75243d75de97a4ea4a.csv.gz",
+      "request_url": "https://data.calgary.ca/resource/iahh-g8bj.csv?%24select=service_request_id%2Crequested_date%2Cupdated_date%2Cclosed_date%2Cstatus_description%2Csource%2Cservice_name%2Cagency_responsible%2Ccomm_code%2Ccomm_name&%24where=requested_date+%3E%3D+%272025-01-01T00%3A00%3A00%27+AND+requested_date+%3C+%272026-01-01T00%3A00%3A00%27+AND+service_request_id+%3E+%2725-00213071%27&%24order=service_request_id+ASC&%24limit=100000",
+      "rows": 100000,
+      "first_id": "25-00213072",
+      "last_id": "25-00418228",
+      "response_sha256": "a5b9136eeaab6888d293bf8c3cb811569b504da8a37e2b75243d75de97a4ea4a",
+      "compressed_sha256": "26ad0c94a65488390fb8ffab6c9aa35ec8b125c6669724c9aeebd00fdb4904c7"
+    },
+    {
+      "file": "data/raw/calgary-311-2025-585086d41831c0251bde004633d0b613537d7b39e1dfff11f0b775044dcfa5e8.csv.gz",
+      "request_url": "https://data.calgary.ca/resource/iahh-g8bj.csv?%24select=service_request_id%2Crequested_date%2Cupdated_date%2Cclosed_date%2Cstatus_description%2Csource%2Cservice_name%2Cagency_responsible%2Ccomm_code%2Ccomm_name&%24where=requested_date+%3E%3D+%272025-01-01T00%3A00%3A00%27+AND+requested_date+%3C+%272026-01-01T00%3A00%3A00%27+AND+service_request_id+%3E+%2725-00418228%27&%24order=service_request_id+ASC&%24limit=100000",
+      "rows": 100000,
+      "first_id": "25-00418229",
+      "last_id": "25-00612480",
+      "response_sha256": "585086d41831c0251bde004633d0b613537d7b39e1dfff11f0b775044dcfa5e8",
+      "compressed_sha256": "662bcb130806fbd0cb3141866bc47a1f00d8bb66f94a95dfd33491d81a046cab"
+    },
+    {
+      "file": "data/raw/calgary-311-2025-bea102e6b6a8326fc5143100b1fe157ee5f308f9f17854d53b8613eaf4dbe56f.csv.gz",
+      "request_url": "https://data.calgary.ca/resource/iahh-g8bj.csv?%24select=service_request_id%2Crequested_date%2Cupdated_date%2Cclosed_date%2Cstatus_description%2Csource%2Cservice_name%2Cagency_responsible%2Ccomm_code%2Ccomm_name&%24where=requested_date+%3E%3D+%272025-01-01T00%3A00%3A00%27+AND+requested_date+%3C+%272026-01-01T00%3A00%3A00%27+AND+service_request_id+%3E+%2725-00612480%27&%24order=service_request_id+ASC&%24limit=100000",
+      "rows": 100000,
+      "first_id": "25-00612483",
+      "last_id": "25-00809394",
+      "response_sha256": "bea102e6b6a8326fc5143100b1fe157ee5f308f9f17854d53b8613eaf4dbe56f",
+      "compressed_sha256": "a25b4d48e8ab5346fd2242e7648702952ad0a27687b92d3680fb7b8c4965f498"
+    },
+    {
+      "file": "data/raw/calgary-311-2025-7410c9d4f96de4990a28c9875bad100ed8715c274d6b4a92174013b9580776ec.csv.gz",
+      "request_url": "https://data.calgary.ca/resource/iahh-g8bj.csv?%24select=service_request_id%2Crequested_date%2Cupdated_date%2Cclosed_date%2Cstatus_description%2Csource%2Cservice_name%2Cagency_responsible%2Ccomm_code%2Ccomm_name&%24where=requested_date+%3E%3D+%272025-01-01T00%3A00%3A00%27+AND+requested_date+%3C+%272026-01-01T00%3A00%3A00%27+AND+service_request_id+%3E+%2725-00809394%27&%24order=service_request_id+ASC&%24limit=100000",
+      "rows": 85719,
+      "first_id": "25-00809395",
+      "last_id": "25-00981860",
+      "response_sha256": "7410c9d4f96de4990a28c9875bad100ed8715c274d6b4a92174013b9580776ec",
+      "compressed_sha256": "a7ebf122f6488b37094afe97206e3de2ea69e5439abf2f880e17dda81375f50e"
+    }
+  ],
+  "selection_note": "Full2025 request cohort. Address and coordinates were never requested. Floating timestamps retain publisher calendar dates; no timezone is inferred.",
+  "consistency_note": "Stable unique-ID keyset paging, equal before/after cohort counts and unchanged publisher dataset update marker. Public API does not offer a database snapshot transaction."
+}

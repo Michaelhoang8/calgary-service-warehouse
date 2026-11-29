@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+runtime/
+warehouse/target/
+warehouse/logs/
+warehouse/dbt_packages/
+logs/
+.user.yml
+artifacts/browser-tmp/

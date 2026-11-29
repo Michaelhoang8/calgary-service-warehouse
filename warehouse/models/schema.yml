@@ -1,0 +1,37 @@
+version: 2
+models:
+  - name: dim_service
+    description: One row per source service-name and responsible-agency pair; no invented organizational hierarchy.
+    columns:
+      - name: service_key
+        data_tests: [unique, not_null]
+      - name: service_name
+        data_tests: [not_null]
+  - name: dim_community
+    description: One row per published community code. Latest source label wins deterministically; UNKNOWN retains missing values.
+    columns:
+      - name: community_code
+        data_tests: [unique, not_null]
+  - name: fct_requests
+    description: One latest accepted source row per request, incrementally maintained using arrival sequence rather than source time.
+    columns:
+      - name: request_id
+        data_tests: [unique, not_null]
+      - name: service_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_service'), field: service_key}
+      - name: community_code
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_community'), field: community_code}
+      - name: outcome_quality
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [usable, closed_date_missing, status_date_conflict, unmapped_status]
+  - name: mart_service_month
+    description: Service and submission-month cohort metrics. Closure durations include only dated closed records;30days is an analytical threshold, not a City SLA.
+    columns:
+      - name: requests
+        data_tests: [not_null]

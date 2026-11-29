@@ -1,0 +1,14 @@
+[
+  {
+    "batch_id": "bd5b39dba16d7fd09a617f75ae1f56fa5b30a0302a3cf00cbf6da7e1188fe25a",
+    "ingestion_sequence": 1,
+    "label": "Calgary public 2025 cohort",
+    "observed_at": "2026-11-29T03:11:09.911264",
+    "input_rows": 485719,
+    "valid_rows": 485719,
+    "quarantined_rows": 0,
+    "duplicate_rows": 0,
+    "new_versions": 485719,
+    "changed_current": 485719
+  }
+]

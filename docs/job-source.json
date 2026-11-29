@@ -1,0 +1,11 @@
+{
+  "employer": "Lime",
+  "title": "Senior Analytics Engineer",
+  "location": "Canada, remote",
+  "job_url": "https://jobs.ashbyhq.com/lime/cf526bc5-f95d-43d9-b7d7-3861bbba0395",
+  "verified_date_utc": "2026-11-29",
+  "verification": "The official employer Ashby page was opened in a browser; role heading, Canadian remote location, description and Apply for this Job link were visible.",
+  "seniority_note": "The posting asks for 5+ years. This is a stretch-role technical reference, not a claim that a portfolio substitutes for that experience.",
+  "summary": "Analytics engineering work involving SQL, Python, dbt, governed models, data contracts, idempotent ingestion, late arrivals, reprocessing, reconciliation, lineage, quality monitoring and CI. The posting also includes finance-specific systems and accounting responsibilities.",
+  "project_scope": "Independent public municipal operations warehouse demonstrating reliability and metric governance. It does not implement employer finance data, general-ledger reconciliation, NetSuite, Snowflake or production cloud operations. No employer affiliation."
+}

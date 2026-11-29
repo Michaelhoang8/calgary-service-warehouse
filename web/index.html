@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calgary 311 · Service warehouse</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <a class="brand" href="#operations"
+        ><span class="mark" aria-hidden="true">▥</span> Calgary 311
+        <span>Service warehouse</span></a
+      >
+      <a class="source-link" href="../docs/DATA-SOURCES.md"
+        >Source &amp; methods</a
+      >
+    </header>
+    <div class="workspace">
+      <aside class="rail" aria-label="Review sections">
+        <p class="rail-label">2025 REQUEST COHORT</p>
+        <nav>
+          <button data-view="operations" class="active">Operations</button>
+          <button data-view="quality">
+            Data quality <span id="quality-badge"></span>
+          </button>
+          <button data-view="lineage">Model lineage</button>
+          <button data-view="recovery">Recovery checks</button>
+        </nav>
+        <div class="rail-bottom">
+          <span class="tag">PUBLIC DATA</span>
+          <p id="snapshot-date"></p>
+          <a href="../reports/service-month.csv" download
+            >Download monthly CSV</a
+          ><a href="../docs/INTERVIEW.md">Interview walkthrough</a>
+        </div>
+      </aside>
+      <main id="main">
+        <section
+          id="operations"
+          class="view active"
+          aria-labelledby="operations-title"
+        >
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">OPERATIONS REVIEW</p>
+              <h1 id="operations-title">2025 service requests</h1>
+            </div>
+            <p class="scope">
+              A complete submission-year cohort.<br />Current state at the
+              downloaded snapshot.
+            </p>
+          </div>
+          <div class="totals" id="totals"></div>
+          <section class="arrivals" aria-labelledby="arrivals-title">
+            <div class="chart-heading">
+              <h2 id="arrivals-title">Monthly arrivals</h2>
+              <p>Click a month to filter the service table.</p>
+            </div>
+            <div id="month-chart" class="month-chart"></div>
+          </section>
+          <div class="table-toolbar">
+            <div>
+              <h2>Services</h2>
+              <p id="result-count" aria-live="polite"></p>
+            </div>
+            <div class="filters">
+              <label
+                >Find service<input
+                  id="search"
+                  type="search"
+                  placeholder="Name or responsible agency" /></label
+              ><label
+                >Submitted<select id="month">
+                  <option value="all">All 2025</option>
+                </select></label
+              ><button id="download" class="secondary">Export selection</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Service / responsible agency</th>
+                  <th>Requests</th>
+                  <th>Open</th>
+                  <th>Closed within 30 days</th>
+                  <th>Unknown outcome</th>
+                </tr>
+              </thead>
+              <tbody id="service-rows"></tbody>
+            </table>
+          </div>
+          <div class="table-pagination">
+            <span id="page-count"></span
+            ><button id="more-services" class="secondary">Show 25 more</button>
+          </div>
+          <p class="metric-note">
+            The 30-day rate uses known outcomes only. Open counts refer to this
+            2025 cohort, not all Calgary requests. Select a service for
+            denominators and uncertainty bounds. No City service-level target is
+            implied.
+          </p>
+        </section>
+        <section id="quality" class="view" aria-labelledby="quality-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">QUALITY REVIEW</p>
+              <h1 id="quality-title">Outcome quality</h1>
+            </div>
+            <span class="tag">SOURCE VALUES RETAINED</span>
+          </div>
+          <div id="reconciliation" class="reconciliation"></div>
+          <div class="quality-columns">
+            <section>
+              <h2>Outcome eligibility</h2>
+              <div id="quality-bars"></div>
+              <p class="metric-note">
+                Duplicate-labelled requests retain their unique source IDs.
+                Unmapped statuses and contradictory status/date pairs are
+                excluded from the 30-day outcome denominator, not silently
+                converted into successful closures.
+              </p>
+            </section>
+            <section>
+              <h2>Published statuses</h2>
+              <div id="status-list"></div>
+              <h2 class="subheading">Quarantine</h2>
+              <p id="quarantine-summary"></p>
+              <p class="metric-note">
+                Malformed dates, missing keys and conflicting versions are
+                quarantined. The committed real snapshot has no rejected rows;
+                deliberate failure fixtures are tested separately.
+              </p>
+            </section>
+          </div>
+          <h2>Source records needing outcome review</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Request</th>
+                  <th>Status</th>
+                  <th>Closed date</th>
+                  <th>Reason</th>
+                  <th>Service</th>
+                </tr>
+              </thead>
+              <tbody id="quality-examples"></tbody>
+            </table>
+          </div>
+        </section>
+        <section id="lineage" class="view" aria-labelledby="lineage-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">DBT MODEL GRAPH</p>
+              <h1 id="lineage-title">Model dependencies</h1>
+            </div>
+            <p class="scope">Dependencies read from the actual dbt manifest.</p>
+          </div>
+          <div id="lineage-graph" class="lineage-graph"></div>
+          <div
+            class="lineage-detail"
+            id="lineage-detail"
+            aria-live="polite"
+          ></div>
+          <section class="contract-section">
+            <h2>Contract boundaries</h2>
+            <dl>
+              <div>
+                <dt>Source</dt>
+                <dd>
+                  One public service request per unique request ID. Ten selected
+                  fields; address and precise coordinates are not requested.
+                </dd>
+              </div>
+              <div>
+                <dt>Revision ledger</dt>
+                <dd>
+                  Latest accepted source update wins. Equal timestamps with
+                  different values require review. Old arrivals remain in
+                  history without regressing current state.
+                </dd>
+              </div>
+              <div>
+                <dt>Incremental fact</dt>
+                <dd>
+                  One current row per request. Arrival sequence drives updates
+                  so old source timestamps cannot hide a late request.
+                </dd>
+              </div>
+              <div>
+                <dt>Published metric</dt>
+                <dd>
+                  Service × submission month. Explicit known-outcome
+                  denominator, calendar-day closure duration and unknown-outcome
+                  bounds.
+                </dd>
+              </div>
+            </dl>
+          </section>
+        </section>
+        <section id="recovery" class="view" aria-labelledby="recovery-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">REPLAY &amp; RECOVERY</p>
+              <h1 id="recovery-title">Refresh verification</h1>
+            </div>
+            <span class="tag">DELIBERATE TEST FIXTURES</span>
+          </div>
+          <p class="recovery-intro">
+            These checks execute the ingestion ledger and actual dbt builds
+            against small, isolated fixtures. They do not represent historical
+            City revisions or production incidents.
+          </p>
+          <div id="recovery-checks"></div>
+          <div class="recovery-footer">
+            <h2>Safe publication</h2>
+            <p>
+              A refresh validates every page before it publishes an atomic
+              manifest. Previously accepted files are immutable. Ingestion
+              freezes the exact bytes it hashes, then commits version history,
+              quarantine, current state and batch audit in one transaction.
+            </p>
+            <a href="../reports/recovery-validation.json"
+              >Open machine-readable results</a
+            >
+          </div>
+        </section>
+      </main>
+    </div>
+    <dialog id="service-detail" aria-labelledby="detail-title">
+      <div class="drawer-head">
+        <p class="eyebrow">SERVICE COHORT</p>
+        <button id="close-detail" aria-label="Close service detail">×</button>
+      </div>
+      <div id="detail-content"></div>
+    </dialog>
+    <script src="review-data.js"></script>
+    <script src="recovery-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

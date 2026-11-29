@@ -1,0 +1,22 @@
+name: Validate warehouse and review
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  offline-build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/verify_warehouse.py
+      - run: python scripts/verify_public.py
+      - name: Check deterministic review outputs
+        run: git diff --exit-code -- reports/review-data.json reports/service-month.csv reports/ingestion.json web/review-data.js
+      - run: python -m pip install playwright==1.58.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/capture_review.py --browser chromium --no-record

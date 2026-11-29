@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: bronze
+    schema: bronze
+    description: Accepted public request revisions and ingestion audit, written transactionally by Python.
+    tables:
+      - name: current_requests
+        description: Latest accepted source version per request; timestamps are source floating calendar times.
+        columns:
+          - name: request_id
+            data_tests: [not_null, unique]
+          - name: updated_at
+            data_tests: [not_null]
+      - name: versions
+      - name: batches
+      - name: quarantine

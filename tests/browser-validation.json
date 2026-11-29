@@ -1,0 +1,111 @@
+{
+  "verified_at_utc": "2026-11-29T03:35:41.420283+00:00",
+  "browser": "msedge",
+  "checks": [
+    {
+      "check": "All485719accepted source requests are shown",
+      "passed": true
+    },
+    {
+      "check": "Initial view retains readable completed animation and top navigation",
+      "passed": true
+    },
+    {
+      "check": "Service table initially limits rendering to25rows",
+      "passed": true
+    },
+    {
+      "check": "Service search isolates one real service",
+      "passed": true
+    },
+    {
+      "check": "Detail drawer exposes actual unknown denominator and observed median",
+      "passed": true
+    },
+    {
+      "check": "Escape closes native dialog",
+      "passed": true
+    },
+    {
+      "check": "Filters survive reload through URL state",
+      "passed": true
+    },
+    {
+      "check": "CSV export respects service and month filters",
+      "passed": true
+    },
+    {
+      "check": "Empty selection shows explicit no-results state",
+      "passed": true
+    },
+    {
+      "check": "Real unknown-status and status-date counts stay visible",
+      "passed": true
+    },
+    {
+      "check": "Actual public snapshot quarantine is explicitly zero",
+      "passed": true
+    },
+    {
+      "check": "Fact lineage shows its actual staging dependency",
+      "passed": true
+    },
+    {
+      "check": "Actual dbt graph has8dependency paths",
+      "passed": true
+    },
+    {
+      "check": "Recovery view shows all executed integration checks",
+      "passed": true
+    },
+    {
+      "check": "Mobile page has no horizontal page overflow",
+      "passed": true
+    },
+    {
+      "check": "Mobile native detail drawer stays within viewport",
+      "passed": true
+    },
+    {
+      "check": "No JavaScript exceptions",
+      "passed": true
+    }
+  ],
+  "checks_passed": 17,
+  "page_errors": [],
+  "screenshots": [
+    {
+      "file": "operations.png",
+      "sha256": "cb7e337699d96f41591c81121da8a08b0d35cec0f745e6713294040cb7297db7"
+    },
+    {
+      "file": "service-detail.png",
+      "sha256": "72103c0b47ca19b50da9f2e0bb5827fb1039afdef0794f22d3f3960fcadbfc1a"
+    },
+    {
+      "file": "filtered-month.png",
+      "sha256": "af3af074d3314d920e0d3ac55b0621f79808dc05a12753641993b188c1413183"
+    },
+    {
+      "file": "data-quality.png",
+      "sha256": "00e1d80b62f71a620a358574101d69f96999ebab1613b03f6b0e6d791cd290b2"
+    },
+    {
+      "file": "model-lineage.png",
+      "sha256": "abdeaf5ff80d329660d3c01d82b34ab44bb0f48b7d599844d04d26680bd3d041"
+    },
+    {
+      "file": "recovery-checks.png",
+      "sha256": "bb6f759bf74b8a91f5a1ad729827e68d2ebf777b34d41eb3520cdc16ca08e7d8"
+    },
+    {
+      "file": "mobile-review.png",
+      "sha256": "d5437e50eb2af0e4f336653bb961196bc8a537647a3ab1ae9a25b339c3850826"
+    },
+    {
+      "file": "mobile-service.png",
+      "sha256": "3508fa9901d8c4ef18042aa4656bf795966699af853797f8e2140dfd67883c0a"
+    }
+  ],
+  "recording_disclosure": "Actual automated browser interactions with the local report; not manual development footage or production operation."
+}
