@@ -25,3 +25,5 @@ Percentiles are calculated from individual valid closure durations, not averaged
 Comparisons cannot establish staffing efficiency, customer satisfaction, regulatory compliance, cost savings or relative team performance. Service complexity, priority and formal targets are absent. A service with a longer median may perform a different class of work.
 
 Source-versus-snapshot validation compares calendar dates against the UTC download date, not floating source hours against UTC hours. Same-calendar-day values are retained; later-calendar-date values require review. This avoids inventing a source timezone but is deliberately a date-level policy, not precise instant validation.
+
+Published median and p90 closure durations use linear interpolation and are rounded to two decimal calendar days in SQL. This prevents platform-dependent floating-point tails from changing JSON/CSV bytes. Raw integer closure durations remain unchanged.

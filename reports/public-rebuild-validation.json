@@ -8,7 +8,7 @@
     },
     "mart_service_month": {
       "rows": 4651,
-      "sha256": "ead75e1d983b44170644308c22af01d416cf3c9db9024882960201fad7703141"
+      "sha256": "af4a375d9a440303e25f0fa3e8aacb03ac1a1198a0359a6ab5ae72e7416da76f"
     },
     "mart_community": {
       "rows": 315,
@@ -20,8 +20,8 @@
     "Incremental and full refresh yield identical fact and mart fingerprints"
   ],
   "measured_local_seconds": {
-    "incremental_replay_and_dbt": 5.736,
-    "full_refresh_and_dbt": 5.931
+    "incremental_replay_and_dbt": 5.231,
+    "full_refresh_and_dbt": 5.426
   },
   "timing_note": "One local run including ingestion checks, dbt startup, transformations, tests and exports. Not a throughput benchmark or cloud cost claim."
 }

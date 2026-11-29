@@ -149,8 +149,8 @@ def export_report(database, dbt_results, ingestion):
             select s.service_key,s.service_name,s.agency,count(*) as requests,
                 count(*) filter(where status='Open') as open_requests,
                 count(*) filter(where outcome_quality<>'usable') as outcome_unknown,
-                quantile_cont(closure_days,0.5) as median_closed_days,
-                quantile_cont(closure_days,0.9) as p90_closed_days
+                round(quantile_cont(closure_days,0.5),2) as median_closed_days,
+                round(quantile_cont(closure_days,0.9),2) as p90_closed_days
             from analytics.fct_requests f join analytics.dim_service s using(service_key)
             group by s.service_key,s.service_name,s.agency
             order by requests desc,service_name

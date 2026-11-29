@@ -18,8 +18,8 @@ with outcomes as (
         count(closed_within_30d) as known_30d_outcomes,
         count(*) filter(where closed_within_30d) as closed_within_30d,
         count(closure_days) as dated_closures,
-        quantile_cont(closure_days,0.5) as median_closed_days,
-        quantile_cont(closure_days,0.9) as p90_closed_days
+        round(quantile_cont(closure_days,0.5),2) as median_closed_days,
+        round(quantile_cont(closure_days,0.9),2) as p90_closed_days
     from outcomes
     group by service_key, request_month
 )
