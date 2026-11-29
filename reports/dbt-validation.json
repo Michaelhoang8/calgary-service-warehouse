@@ -1,10 +1,10 @@
 [
   {
-    "node": "test.calgary_service_warehouse.source_not_null_bronze_current_requests_updated_at.eff2565a20",
+    "node": "test.calgary_service_warehouse.source_not_null_bronze_current_requests_request_id.8c856d82ac",
     "status": "pass"
   },
   {
-    "node": "test.calgary_service_warehouse.source_not_null_bronze_current_requests_request_id.8c856d82ac",
+    "node": "test.calgary_service_warehouse.source_not_null_bronze_current_requests_updated_at.eff2565a20",
     "status": "pass"
   },
   {
@@ -36,19 +36,19 @@
     "status": "pass"
   },
   {
-    "node": "test.calgary_service_warehouse.unique_fct_requests_request_id.7594571d77",
-    "status": "pass"
-  },
-  {
     "node": "test.calgary_service_warehouse.valid_closure_duration",
     "status": "pass"
   },
   {
-    "node": "test.calgary_service_warehouse.not_null_dim_service_service_key.df6d170253",
+    "node": "test.calgary_service_warehouse.unique_fct_requests_request_id.7594571d77",
     "status": "pass"
   },
   {
     "node": "test.calgary_service_warehouse.fact_reconciles_current",
+    "status": "pass"
+  },
+  {
+    "node": "test.calgary_service_warehouse.not_null_dim_service_service_key.df6d170253",
     "status": "pass"
   },
   {
