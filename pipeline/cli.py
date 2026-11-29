@@ -114,7 +114,7 @@ def export_report(database, dbt_results, ingestion):
                 "id": node["unique_id"],
                 "name": node["name"],
                 "kind": node["resource_type"],
-                "path": node.get("original_file_path"),
+                "path": node.get("original_file_path", "").replace("\\", "/"),
                 "parents": node.get("depends_on", {}).get("nodes", []),
                 "description": node.get("description", ""),
             }

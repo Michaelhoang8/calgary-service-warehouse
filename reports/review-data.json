@@ -93081,16 +93081,6 @@
       "p90_closed_days": 0.8
     },
     {
-      "service_key": "b241990ee1433fdf7f60ac3d3e3c3243",
-      "service_name": "PSD - Events Centre - Scotia Place",
-      "agency": "N/A",
-      "requests": 3,
-      "open_requests": 0,
-      "outcome_unknown": 0,
-      "median_closed_days": 0.0,
-      "p90_closed_days": 0.8
-    },
-    {
       "service_key": "69694890337fb8262b8b0b64b60eaa90",
       "service_name": "PSD - Events Centre - Scotia Place",
       "agency": "IS - Public Spaces Delivery",
@@ -93099,6 +93089,16 @@
       "outcome_unknown": 0,
       "median_closed_days": 42.0,
       "p90_closed_days": 118.0
+    },
+    {
+      "service_key": "b241990ee1433fdf7f60ac3d3e3c3243",
+      "service_name": "PSD - Events Centre - Scotia Place",
+      "agency": "N/A",
+      "requests": 3,
+      "open_requests": 0,
+      "outcome_unknown": 0,
+      "median_closed_days": 0.0,
+      "p90_closed_days": 0.8
     },
     {
       "service_key": "27e480a59990b3b1a0db25fadc1e1a37",
@@ -95922,7 +95922,7 @@
       "id": "model.calgary_service_warehouse.dim_community",
       "name": "dim_community",
       "kind": "model",
-      "path": "models\\dimensions\\dim_community.sql",
+      "path": "models/dimensions/dim_community.sql",
       "parents": [
         "model.calgary_service_warehouse.stg_requests"
       ],
@@ -95932,7 +95932,7 @@
       "id": "model.calgary_service_warehouse.dim_service",
       "name": "dim_service",
       "kind": "model",
-      "path": "models\\dimensions\\dim_service.sql",
+      "path": "models/dimensions/dim_service.sql",
       "parents": [
         "model.calgary_service_warehouse.stg_requests"
       ],
@@ -95942,7 +95942,7 @@
       "id": "model.calgary_service_warehouse.fct_requests",
       "name": "fct_requests",
       "kind": "model",
-      "path": "models\\facts\\fct_requests.sql",
+      "path": "models/facts/fct_requests.sql",
       "parents": [
         "model.calgary_service_warehouse.stg_requests"
       ],
@@ -95952,7 +95952,7 @@
       "id": "model.calgary_service_warehouse.mart_community",
       "name": "mart_community",
       "kind": "model",
-      "path": "models\\marts\\mart_community.sql",
+      "path": "models/marts/mart_community.sql",
       "parents": [
         "model.calgary_service_warehouse.fct_requests",
         "model.calgary_service_warehouse.dim_community"
@@ -95963,7 +95963,7 @@
       "id": "model.calgary_service_warehouse.mart_service_month",
       "name": "mart_service_month",
       "kind": "model",
-      "path": "models\\marts\\mart_service_month.sql",
+      "path": "models/marts/mart_service_month.sql",
       "parents": [
         "model.calgary_service_warehouse.fct_requests",
         "model.calgary_service_warehouse.dim_service"
@@ -95974,7 +95974,7 @@
       "id": "model.calgary_service_warehouse.stg_requests",
       "name": "stg_requests",
       "kind": "model",
-      "path": "models\\staging\\stg_requests.sql",
+      "path": "models/staging/stg_requests.sql",
       "parents": [
         "source.calgary_service_warehouse.bronze.current_requests"
       ],
@@ -95984,7 +95984,7 @@
       "id": "source.calgary_service_warehouse.bronze.batches",
       "name": "batches",
       "kind": "source",
-      "path": "models\\sources.yml",
+      "path": "models/sources.yml",
       "parents": [],
       "description": ""
     },
@@ -95992,7 +95992,7 @@
       "id": "source.calgary_service_warehouse.bronze.current_requests",
       "name": "current_requests",
       "kind": "source",
-      "path": "models\\sources.yml",
+      "path": "models/sources.yml",
       "parents": [],
       "description": "Latest accepted source version per request; timestamps are source floating calendar times."
     },
@@ -96000,7 +96000,7 @@
       "id": "source.calgary_service_warehouse.bronze.quarantine",
       "name": "quarantine",
       "kind": "source",
-      "path": "models\\sources.yml",
+      "path": "models/sources.yml",
       "parents": [],
       "description": ""
     },
@@ -96008,7 +96008,7 @@
       "id": "source.calgary_service_warehouse.bronze.versions",
       "name": "versions",
       "kind": "source",
-      "path": "models\\sources.yml",
+      "path": "models/sources.yml",
       "parents": [],
       "description": ""
     }
