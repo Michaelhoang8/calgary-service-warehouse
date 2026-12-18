@@ -9,23 +9,10 @@ A revision-aware analytics warehouse for **485,719 real Calgary 311 requests sub
 - [Recorded walkthrough](docs/recordings/walkthrough.mp4) and [eight screenshots](docs/SCREENSHOTS.md).
 - [Monthly analytical CSV](reports/service-month.csv), [stakeholder brief](reports/operational-review.md) and [metric contract](docs/METRICS.md).
 - [Architecture and decisions](docs/ARCHITECTURE.md), [source manifest](data/source-manifest.json) and [source/licence notes](docs/DATA-SOURCES.md).
-- [Conversational interview guide](docs/INTERVIEW.md).
 
 Open `web/index.html` directly after downloading the repository, or start the loopback server below. All review data is bundled; there are no browser API calls. GitHub's file viewer does not execute the HTML.
 
 ## The job behind the project
-
-[Lime — Senior Analytics Engineer, Canada remote](https://jobs.ashbyhq.com/lime/cf526bc5-f95d-43d9-b7d7-3861bbba0395), verified on 29 November 2026 through the employer's live recruiting page. [Dated source record](docs/job-source.json).
-
-This is a **senior stretch-role technical reference**: the posting asks for 5+ years. The project demonstrates warehouse reliability, SQL/dbt modeling and metric governance; it does not claim that a portfolio replaces that experience. It uses municipal operations data, not Lime finance data, and does not implement NetSuite, a general ledger or Snowflake.
-
-| Responsibility in the posting | Concrete implementation |
-|---|---|
-| Reliable ingestion and reprocessing | Immutable hashed source pages, atomic manifest publication, frozen input bytes and a transactional revision ledger |
-| Late arrivals and idempotency | Arrival-sequence incremental watermark; old source revisions retained without regressing current state |
-| Reconciliation and data contracts | Source-to-fact and fact-to-mart control totals, unique grain, relationships and outcome-denominator tests |
-| Governed models and lineage | Six executed dbt models; UI dependencies read from the generated dbt manifest |
-| Monitoring and CI | Twenty-one Python tests, eighteen dbt tests, fixture replay/full-refresh comparisons and real-browser acceptance checks |
 
 ## What makes the pipeline substantive
 
@@ -85,4 +72,4 @@ This is a reproducible local analytics system, not a deployed City service. The 
 
 The public API does not provide a transactional extraction snapshot. Equal counts and an unchanged dataset update marker reduce, but cannot eliminate, concurrent-source revision risk. The local warehouse deliberately favors explicit review over automatic resolution of ambiguous changes.
 
-Original code: [MIT](LICENSE). City data retains the [City of Calgary Open Data Terms](https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa). Independent, AI-assisted portfolio work; no employer or municipal affiliation, private data or claimed production impact. Recordings show actual automated interactions, not manual development footage.
+Original code: [MIT](LICENSE). City data retains the [City of Calgary Open Data Terms](https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa). Independent, AI-assisted portfolio work; no municipal affiliation, private data or claimed production impact. Recordings show actual automated interactions, not manual development footage.

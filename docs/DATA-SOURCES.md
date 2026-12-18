@@ -12,7 +12,7 @@ The public source provides the most recently published state of each request, no
 
 ## Licence
 
-The data is governed by the [City of Calgary Open Data Terms](https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa). Attribution remains in the README, report and source manifest. The MIT licence applies to original project code, not municipal data or the employer job description. This project is not endorsed by The City of Calgary or Lime.
+The data is governed by the [City of Calgary Open Data Terms](https://data.calgary.ca/d/Open-Data-Terms/u45n-7awa). Attribution remains in the README, report and source manifest. This project is not endorsed by The City of Calgary.
 
 The City's [open-data guide](https://www.calgary.ca/research/open-data/getting-started.html) describes downloading, reusing and redistributing the open datasets, subject to those terms.
 
