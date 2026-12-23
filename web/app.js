@@ -169,7 +169,7 @@ function openService(key) {
 }
 
 function showView(name, updateUrl = true) {
-  if (!["operations", "quality", "lineage", "recovery"].includes(name))
+  if (!["operations", "quality", "phones", "lineage", "recovery"].includes(name))
     name = "operations";
   document
     .querySelectorAll(".view")

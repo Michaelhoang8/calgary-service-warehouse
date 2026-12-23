@@ -24,6 +24,7 @@
           <button data-view="quality">
             Data quality <span id="quality-badge"></span>
           </button>
+          <button data-view="phones">Phone line</button>
           <button data-view="lineage">Model lineage</button>
           <button data-view="recovery">Recovery checks</button>
         </nav>
@@ -227,6 +228,42 @@
             >
           </div>
         </section>
+        <section id="phones" class="view" aria-labelledby="phones-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">CONTACT CENTRE</p>
+              <h1 id="phones-title">Fewer calls, but more callers giving up</h1>
+            </div>
+            <p class="scope" id="phones-scope"></p>
+          </div>
+          <div class="totals" id="phones-totals"></div>
+          <section class="arrivals" aria-labelledby="gaveup-title">
+            <div class="chart-heading">
+              <h2 id="gaveup-title">Calls each month, and the share that hung up</h2>
+              <p class="phone-key"><span></span>Answered <span></span>Gave up</p>
+            </div>
+            <div id="phones-months"></div>
+          </section>
+          <div class="phone-split">
+            <section aria-labelledby="staff-title">
+              <h2 id="staff-title">How many agents would it take?</h2>
+              <p>Set how long a call takes and how many callers you can accept losing. The table uses 2022 call volumes.</p>
+              <form id="staff-form">
+                <label>Minutes per call, with notes<input name="handle" type="number" min="1" max="30" step="0.5" value="6" /></label>
+                <label>Hours the line is busy<input name="open" type="number" min="1" max="24" step="1" value="14" /></label>
+                <label>Callers giving up, at most (%)<input name="limit" type="number" min="1" max="50" step="1" value="5" /></label>
+                <label>Paid time off the phones (%)<input name="shrink" type="number" min="0" max="60" step="1" value="30" /></label>
+              </form>
+              <div class="table-wrap"><table><thead><tr><th>Day</th><th>Calls</th><th>On the phones</th><th>On shift</th><th>Average wait</th></tr></thead><tbody id="staff-rows"></tbody></table></div>
+              <p id="staff-note" aria-live="polite"></p>
+            </section>
+            <section aria-labelledby="ahead-title">
+              <h2 id="ahead-title">Expected calls, next four weeks</h2>
+              <div id="phones-ahead"></div>
+              <p id="phones-test"></p>
+            </section>
+          </div>
+        </section>
       </main>
     </div>
     <dialog id="service-detail" aria-labelledby="detail-title">
@@ -238,6 +275,8 @@
     </dialog>
     <script src="review-data.js"></script>
     <script src="recovery-data.js"></script>
+    <script src="phone-data.js"></script>
+    <script src="phones.js"></script>
     <script src="app.js"></script>
   </body>
 </html>

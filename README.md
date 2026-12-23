@@ -1,6 +1,8 @@
 # Calgary service warehouse
 
-A revision-aware analytics warehouse for **485,719 real Calgary 311 requests submitted in 2025**. Python ingests attributed public snapshots into DuckDB; actual dbt models turn accepted records into governed service-cohort metrics. The review interface exposes the numbers, their denominators, model dependencies and failure-recovery evidence.
+**What a city hears about, how fast it responds, and how long people wait on the phone.** This project turns 485,719 real Calgary service requests from 2025 and six million phone calls into numbers a manager can act on, and shows exactly where every number comes from.
+
+Under the hood it is an analytics warehouse: Python loads public snapshots into DuckDB, and dbt models turn them into tested metrics. It keeps every revision of a record and refuses to publish when the source looks wrong.
 
 ![Operations review](docs/screenshots/operations.png)
 
@@ -11,8 +13,6 @@ A revision-aware analytics warehouse for **485,719 real Calgary 311 requests sub
 - [Architecture and decisions](docs/ARCHITECTURE.md), [source manifest](data/source-manifest.json) and [source/licence notes](docs/DATA-SOURCES.md).
 
 Open `web/index.html` directly after downloading the repository, or start the loopback server below. All review data is bundled; there are no browser API calls. GitHub's file viewer does not execute the HTML.
-
-## The job behind the project
 
 ## What makes the pipeline substantive
 
@@ -31,6 +31,18 @@ The committed snapshot contains **471,251 Closed**, **10,393 Open**, **3,569 Dup
 All 485,719 rows pass the structural ingestion policy. No real source rows were quarantined in this snapshot. Invalid-date, source-conflict, deletion and rollback cases are explicitly labelled test fixtures.
 
 ![Data-quality review](docs/screenshots/data-quality.png)
+
+## Phone line: waits, forecasts and staffing
+
+![Calls each month with the share that hung up, a staffing table and a four-week forecast](docs/screenshots/phone-line.png)
+
+The **Phone line** view covers 6,093,711 calls to the main 311 queue from September 2015 to December 2022.
+
+- **Fewer calls, worse service.** Calls per day fell by about a quarter between 2016 and 2022, but the share of callers who gave up rose from 9% to 25% and the average wait from 1.3 to 6 minutes.
+- **How many agents would fix it?** Set the call length, busy hours and acceptable loss, and the table works out agents per weekday with Erlang A, the standard queue formula for callers who hang up. Caller patience is estimated from the data.
+- **What to expect next.** A four-week forecast by weekday, season and Alberta holiday. Tested from the first of every month, it missed by 12% in 2018 and 2019, against 18% for a four-week average, and by 13% and 11% through and after the pandemic.
+
+The formulas match the published Erlang C worked example, and the browser and Python versions are tested against each other. The City publishes daily totals only, so call length and busy hours are inputs you choose, and peaks within a day are not modelled. Rebuild with `python -m pipeline.phones`.
 
 ## Run locally
 
@@ -56,7 +68,7 @@ python scripts/verify_warehouse.py
 python scripts/verify_public.py
 ```
 
-- **21 Python tests:** replay, conflicting revisions, rollback, schema drift, snapshot deletion, source regression, future dates, input immutability and interrupted refresh.
+- **32 Python tests:** queue formulas, holiday calendar, forecast hygiene, replay, conflicting revisions, rollback, schema drift, snapshot deletion, source regression, future dates, input immutability and interrupted refresh.
 - **18 dbt tests:** source/fact keys, relationships, valid metrics, nonnegative durations and reconciled totals.
 - **16 integration checks:** actual incremental dbt builds, unchanged-open-row aging, late arrivals, revision history, unknown outcomes and full-refresh equality.
 - **17 browser checks:** URL filters, filtered CSV export, denominator details, actual lineage, mobile layout and absence of JavaScript errors.

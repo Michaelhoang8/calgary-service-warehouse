@@ -21,3 +21,7 @@ The City's [open-data guide](https://www.calgary.ca/research/open-data/getting-s
 The source catalogue describes daily updates. This project does not run scheduled network polling. Refresh is an explicit CLI action, uses at least 1.1 seconds between full pages, stops on errors, and never bypasses authentication or access controls.
 
 The API does not expose a database transaction spanning all pages. Stable keyset paging, equal before/after counts, unique IDs and an unchanged dataset update marker are the recorded extraction controls. They are not a proof against every possible concurrent change.
+
+## Phone queue records
+
+`data/phones/calgary-311-calls.csv.gz` holds daily totals for the main 311 queue (`ccc_311_calgary_script`): calls offered, answered and abandoned, and the average wait of answered calls. It covers 2,626 days from 2015-09-14 to 2022-12-07; 16 days, mostly in 2017 and 2021, are missing from the source and are left missing. The City of Calgary published the original dataset under its Open Data Terms. This copy was taken from a [public analysis repository](https://github.com/SyedTauhidUllahShah/311_call_analysis) and reduced to one queue and five columns; no caller information was ever included.
