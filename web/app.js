@@ -30,23 +30,23 @@ document.querySelector("#quality-badge").textContent = number(
   data.summary.outcome_unknown,
 );
 document.querySelector("#snapshot-date").textContent =
-  `Downloaded ${data.source.retrieved_at.slice(0, 10)} UTC. Source updated through ${data.summary.latest_source_update.slice(0, 10)}.`;
+  `The list was last updated on ${new Date(data.summary.latest_source_update + "Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}.`;
 document.querySelector("#totals").innerHTML = [
   [
-    "Public requests",
+    "Requests",
     number(data.summary.accepted_requests),
-    "Distinct source request IDs",
+    "each with its own number",
   ],
-  ["Open at snapshot", number(data.summary.open_requests), "2025 cohort only"],
+  ["Still open", number(data.summary.open_requests), "nearly a year later"],
   [
-    "Service / agency pairs",
+    "Kinds of request",
     number(data.summary.services),
-    "Source labels, not standardized types",
+    "as the City names them",
   ],
   [
-    "Outcome needs review",
+    "Can’t tell",
     number(data.summary.outcome_unknown),
-    "Excluded from 30-day denominator",
+    "the record doesn’t make sense",
   ],
 ]
   .map(
@@ -74,7 +74,7 @@ const maxMonthly = Math.max(...monthlyTotals.map((row) => row.count));
 document.querySelector("#month-chart").innerHTML = monthlyTotals
   .map(
     (row) =>
-      `<button class="month-bar" data-month="${row.month}" aria-label="Filter${monthName(row.month)}: ${number(row.count)} requests"><strong>${number(row.count)}</strong><i style="height:${(row.count / maxMonthly) * 105}px"></i><span>${monthName(row.month)}</span></button>`,
+      `<button class="month-bar" data-month="${row.month}" aria-label="${monthName(row.month)}, ${number(row.count)} requests"><strong>${number(row.count)}</strong><i style="height:${(row.count / maxMonthly) * 105}px"></i><span>${monthName(row.month)}</span></button>`,
   )
   .join("");
 
@@ -115,18 +115,18 @@ function renderServices(resetLimit = true) {
     })
     .sort((a, b) => b.requests - a.requests || a.name.localeCompare(b.name));
   document.querySelector("#result-count").textContent =
-    `${number(displayed.length)} services · ${number(sum(displayed, "requests"))} requests · ${month.value === "all" ? "all 2025" : monthName(month.value)}`;
+    `${number(displayed.length)} kinds, ${number(sum(displayed, "requests"))} requests`;
   document.querySelector("#service-rows").innerHTML = displayed.length
     ? displayed
         .slice(0, visibleLimit)
         .map(
           (row) =>
-            `<tr><td><button data-service="${row.key}">${escape(row.name)}<small>${escape(row.agency)}</small></button></td><td>${number(row.requests)}</td><td>${number(row.open)}</td><td>${row.percent === null ? "Unavailable" : `<span class="mini-bar"><i style="width:${row.percent}%"></i></span><span class="percent">${row.percent.toFixed(1)}%</span>`}</td><td class="${row.unknown ? "uncertain" : ""}">${number(row.unknown)}</td></tr>`,
+            `<tr><td><button data-service="${row.key}">${escape(row.name)}<small>${escape(row.agency)}</small></button></td><td>${number(row.requests)}</td><td>${number(row.open)}</td><td>${row.percent === null ? "Can’t tell" : `<span class="mini-bar"><i style="width:${row.percent}%"></i></span><span class="percent">${row.percent.toFixed(1)}%</span>`}</td><td class="${row.unknown ? "uncertain" : ""}">${number(row.unknown)}</td></tr>`,
         )
         .join("")
-    : '<tr><td colspan="5" class="empty">No services match these filters.</td></tr>';
+    : '<tr><td colspan="5" class="empty">Nothing matches. Try another word.</td></tr>';
   document.querySelector("#page-count").textContent =
-    `Showing ${Math.min(visibleLimit, displayed.length)} of ${displayed.length} services`;
+    `Showing ${Math.min(visibleLimit, displayed.length)} of ${displayed.length}`;
   document.querySelector("#more-services").hidden =
     visibleLimit >= displayed.length;
   document
@@ -161,10 +161,10 @@ function openService(key) {
   const max = Math.max(...monthsForService.map((row) => row.requests));
   const value = (numberOrNull) =>
     numberOrNull === null
-      ? "Unavailable"
+      ? "Can’t tell"
       : `${Number(numberOrNull).toFixed(1)} days`;
   document.querySelector("#detail-content").innerHTML =
-    `<h2 id="detail-title">${escape(selected.name)}</h2><p class="detail-agency">${escape(selected.agency)} · ${month.value === "all" ? "all 2025" : monthName(month.value)}</p><div class="detail-stat"><span>Request records</span><strong>${number(selected.requests)}</strong></div><div class="detail-stat"><span>Known 30-day outcomes</span><strong>${number(selected.known)}</strong></div><div class="detail-stat"><span>Closed within 30 calendar days</span><strong>${number(selected.closed30)}</strong></div><div class="detail-stat"><span>Rate among known outcomes</span><strong>${selected.percent === null ? "Unavailable" : `${selected.percent.toFixed(1)}%`}</strong></div><div class="detail-stat"><span>Median dated closure</span><strong>${value(chosen.median_closed_days)}</strong></div><div class="detail-stat"><span>90th percentile dated closure</span><strong>${value(chosen.p90_closed_days)}</strong></div><div class="detail-warning">${number(selected.unknown)} outcomes are unknown. Across <strong>all ${number(selected.requests)} requests</strong>, the 30-day closure share is bounded by <strong>${lower.toFixed(1)}%–${upper.toFixed(1)}%</strong>, depending on their outcomes. These are uncertainty bounds, not statistical confidence intervals or an SLA.</div><h2>Monthly request volume</h2>${monthsForService.map((row) => `<div class="detail-month"><span>${monthName(row.request_month)}</span><i style="width:${(row.requests / max) * 100}%"></i><b>${number(row.requests)}</b></div>`).join("")}<p class="metric-note">Dated closure percentiles describe closed records only. Case mix and service-specific targets are not available, so cross-service speed rankings are not supported.</p>`;
+    `<h2 id="detail-title">${escape(selected.name)}</h2><p class="detail-agency">${escape(selected.agency)}, ${month.value === "all" ? "all of 2025" : monthName(month.value)}</p><div class="detail-stat"><span>Requests</span><strong>${number(selected.requests)}</strong></div><div class="detail-stat"><span>Ones we can tell about</span><strong>${number(selected.known)}</strong></div><div class="detail-stat"><span>Done in 30 days</span><strong>${number(selected.closed30)}</strong></div><div class="detail-stat"><span>That’s</span><strong>${selected.percent === null ? "Can’t tell" : `${selected.percent.toFixed(1)}%`}</strong></div><div class="detail-stat"><span>Half were done within</span><strong>${value(chosen.median_closed_days)}</strong></div><div class="detail-stat"><span>9 in 10 were done within</span><strong>${value(chosen.p90_closed_days)}</strong></div><p>${selected.unknown ? `${number(selected.unknown)} can’t be told. Depending on what happened to them, the real share is between ${lower.toFixed(1)}% and ${upper.toFixed(1)}%.` : "Every one of them can be told."}</p><h2>Month by month</h2>${monthsForService.map((row) => `<div class="detail-month"><span>${monthName(row.request_month)}</span><i style="width:${(row.requests / max) * 100}%"></i><b>${number(row.requests)}</b></div>`).join("")}<p>The last two only count the ones that are finished, so they come out too short when plenty are still open. <a href="../ticket/index.html">Here’s why</a></p>`;
   dialog.showModal();
 }
 
@@ -252,10 +252,10 @@ document.querySelector("#download").addEventListener("click", () => {
 });
 
 document.querySelector("#reconciliation").innerHTML = [
-  ["Source records", data.source.raw_rows],
-  ["Accepted facts", data.summary.accepted_requests],
-  ["Quarantined", sum(data.quarantine, "rows")],
-  ["Model tests passed", data.dbt.tests],
+  ["Came in", data.source.raw_rows],
+  ["Used", data.summary.accepted_requests],
+  ["Turned away", sum(data.quarantine, "rows")],
+  ["Checks passed", data.dbt.tests],
 ]
   .map(
     ([label, count]) =>
@@ -263,10 +263,10 @@ document.querySelector("#reconciliation").innerHTML = [
   )
   .join("");
 const labels = {
-  usable: "Known outcome logic",
-  unmapped_status: "Unmapped source status",
-  status_date_conflict: "Status/date disagreement",
-  closed_date_missing: "Closed date missing",
+  usable: "Yes",
+  unmapped_status: "Marked as a duplicate",
+  status_date_conflict: "Open, but with a closing date",
+  closed_date_missing: "Closed, but no date",
 };
 document.querySelector("#quality-bars").innerHTML = data.quality
   .map(
@@ -281,14 +281,44 @@ document.querySelector("#status-list").innerHTML = data.statuses
   )
   .join("");
 document.querySelector("#quarantine-summary").textContent =
-  `${number(sum(data.quarantine, "rows"))} rejected records`;
+  `${number(sum(data.quarantine, "rows"))} records were too broken to use.`;
 document.querySelector("#quality-examples").innerHTML = data.examples
   .map(
     (row) =>
-      `<tr><td>${escape(row.request_id)}</td><td>${escape(row.status)}</td><td>${row.closed_at ? escape(row.closed_at.slice(0, 10)) : "Unavailable"}</td><td>${escape(labels[row.outcome_quality] || row.outcome_quality)}</td><td>${escape(row.service_name)}</td></tr>`,
+      `<tr><td>${escape(row.request_id)}</td><td>${escape(row.status)}</td><td>${row.closed_at ? escape(row.closed_at.slice(0, 10)) : "No date"}</td><td>${escape(labels[row.outcome_quality] || row.outcome_quality)}</td><td>${escape(row.service_name)}</td></tr>`,
   )
   .join("");
 
+const NAMES = {
+  current_requests: ["Requests", "The newest version of every request."],
+  versions: ["Every version", "Each time a request changed, the old one was kept."],
+  batches: ["Downloads", "What came in, when, and how many."],
+  quarantine: ["Turned away", "Records too broken to use, with the reason."],
+  stg_requests: ["Tidied up", "The same requests with proper dates, and a note on whether each one makes sense."],
+  dim_service: ["Kinds", "One line for each kind of request, and who deals with it."],
+  dim_community: ["Places", "One line for each part of the city."],
+  fct_requests: ["Results", "One line for each request: how long it took, and if it was done in 30 days."],
+  mart_service_month: ["By kind and month", "What the first page shows."],
+  mart_community: ["By place", "Requests added up for each part of the city."],
+};
+const CHECKS = {
+  "Initial actual dbt build and contracts pass": "It builds from nothing",
+  "Closure beyond report calendar date remains unknown": "A closing date in the future isn’t believed",
+  "Young unchanged open request is not a known 30-day outcome": "A new request isn’t called late before 30 days are up",
+  "Unchanged open request ages using the common report clock": "An open request gets older even when nothing about it changes",
+  "Exact batch replay is a no-op": "Loading the same file twice changes nothing",
+  "No-op incremental model retains identical facts and marts": "And the results stay exactly the same",
+  "Only newer/new requests replace current versions": "Only something newer can replace a record",
+  "Late old-source-time request reaches incremental fact": "One that turns up late still gets in",
+  "Older revision cannot reopen a closed request": "Old news can’t reopen a closed request",
+  "New revision updates existing fact": "A change shows up in the results",
+  "Unknown closures never become zero-day closures": "“Can’t tell” never turns into “took no time at all”",
+  "Duplicate source statuses remain explicit unknown outcomes": "Duplicates are counted as “can’t tell”",
+  "Open-with-close-date is not treated as successful closure": "Open with a closing date doesn’t count as done",
+  "Outcome denominator and uncertainty bounds reconcile": "The percentages add up",
+  "Incremental and full-refresh facts and marts are byte-identical": "Adding bit by bit gives the same answer as starting over",
+  "Fixture experiment preserves public source hashes": "None of this touched the real records",
+};
 const columns = [
   ["current_requests", "versions", "batches", "quarantine"],
   ["stg_requests"],
@@ -303,7 +333,7 @@ document.querySelector("#lineage-graph").innerHTML =
         `<div class="lineage-column">${names
           .map((name) => {
             const node = data.lineage.find((item) => item.name === name);
-            return `<button class="lineage-node ${index === 0 ? "first" : ""}" data-node="${escape(node.id)}"><span>${node.kind === "source" ? "SOURCE" : index === 3 ? "MART" : index === 2 ? "MODEL" : "STAGING"}</span><strong>${escape(node.name)}</strong></button>`;
+            return `<button class="lineage-node ${index === 0 ? "first" : ""}" data-node="${escape(node.id)}"><span>${escape(NAMES[name]?.[0] || "")}</span><strong>${escape(node.name)}</strong></button>`;
           })
           .join("")}</div>`,
     )
@@ -348,7 +378,7 @@ function selectNode(id) {
     (parent) => data.lineage.find((item) => item.id === parent)?.name || parent,
   );
   document.querySelector("#lineage-detail").innerHTML =
-    `<h2>${escape(node.name)}</h2><p>${escape(node.description || "Source audit relation maintained by the transactional ingestion pipeline.")}</p><a href="../warehouse/${escape(node.path)}">Open model or source definition</a><small>Direct dependencies: ${parents.length ? escape(parents.join(", ")) : "Python ingestion"}</small>`;
+    `<h2>${escape(node.name)}</h2><p>${escape(NAMES[node.name]?.[1] || node.description)}</p><a href="../warehouse/${escape(node.path)}">See the code for it</a><p>Made from ${parents.length ? escape(parents.join(", ")) : "the City’s download"}</p>`;
 }
 document.querySelector("#lineage-graph").addEventListener("click", (event) => {
   const button = event.target.closest("[data-node]");
@@ -358,7 +388,7 @@ selectNode(data.lineage.find((node) => node.name === "fct_requests").id);
 document.querySelector("#recovery-checks").innerHTML = recovery.checks
   .map(
     (check) =>
-      `<div class="check-row"><span>${check.passed ? "PASS" : "FAIL"}</span><div>${escape(check.check)}</div></div>`,
+      `<div class="check-row${check.passed ? "" : " bad"}">${escape(CHECKS[check.check] || check.check)}${check.passed ? "" : " (went wrong)"}</div>`,
   )
   .join("");
 renderServices();

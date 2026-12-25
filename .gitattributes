@@ -6,3 +6,7 @@
 *.csv.gz binary
 *.png binary
 *.mp4 binary
+*.woff2 binary
+*.webp binary
+*.bin binary
+*OFL.txt -text -whitespace

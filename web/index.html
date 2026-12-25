@@ -3,276 +3,103 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Calgary 311 · Service warehouse</title>
+    <title>What people call about</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="masthead">
-      <a class="brand" href="#operations"
-        ><span class="mark" aria-hidden="true">▥</span> Calgary 311
-        <span>Service warehouse</span></a
-      >
-      <a class="source-link" href="../docs/DATA-SOURCES.md"
-        >Source &amp; methods</a
-      >
+    <header>
+      <a class="brand" href="#operations">Calling 311</a>
+      <nav aria-label="Pages">
+        <button data-view="operations" class="active">What people report</button>
+        <button data-view="phones">The phone line</button>
+        <button data-view="quality">Odd ones <span id="quality-badge"></span></button>
+        <button data-view="lineage">How it’s made</button>
+        <button data-view="recovery">What was checked</button>
+        <a href="../ticket/index.html">Take a number</a>
+      </nav>
     </header>
-    <div class="workspace">
-      <aside class="rail" aria-label="Review sections">
-        <p class="rail-label">2025 REQUEST COHORT</p>
-        <nav>
-          <button data-view="operations" class="active">Operations</button>
-          <button data-view="quality">
-            Data quality <span id="quality-badge"></span>
-          </button>
-          <button data-view="phones">Phone line</button>
-          <button data-view="lineage">Model lineage</button>
-          <button data-view="recovery">Recovery checks</button>
-        </nav>
-        <div class="rail-bottom">
-          <span class="tag">PUBLIC DATA</span>
-          <p id="snapshot-date"></p>
-          <a href="../reports/service-month.csv" download
-            >Download monthly CSV</a
-          >
+    <div class="check"></div>
+    <main id="main">
+      <section id="operations" class="view active" aria-labelledby="operations-title">
+        <h1 id="operations-title">What people report</h1>
+        <p>Every request to Calgary’s 311 line in 2025, and what became of it. <span id="snapshot-date"></span></p>
+        <div class="totals" id="totals"></div>
+        <h2>Month by month</h2>
+        <p>Pick a month to see only that one.</p>
+        <div id="month-chart" class="month-chart"></div>
+        <div class="toolbar">
+          <div><h2>What it was about</h2><p id="result-count" aria-live="polite"></p></div>
+          <label>Find one<input id="search" type="search" placeholder="Try trees" /></label>
+          <label>Month<select id="month"><option value="all">All of 2025</option></select></label>
+          <button id="download">Save these (CSV)</button>
         </div>
-      </aside>
-      <main id="main">
-        <section
-          id="operations"
-          class="view active"
-          aria-labelledby="operations-title"
-        >
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">OPERATIONS REVIEW</p>
-              <h1 id="operations-title">2025 service requests</h1>
-            </div>
-            <p class="scope">
-              A complete submission-year cohort.<br />Current state at the
-              downloaded snapshot.
-            </p>
-          </div>
-          <div class="totals" id="totals"></div>
-          <section class="arrivals" aria-labelledby="arrivals-title">
-            <div class="chart-heading">
-              <h2 id="arrivals-title">Monthly arrivals</h2>
-              <p>Click a month to filter the service table.</p>
-            </div>
-            <div id="month-chart" class="month-chart"></div>
-          </section>
-          <div class="table-toolbar">
-            <div>
-              <h2>Services</h2>
-              <p id="result-count" aria-live="polite"></p>
-            </div>
-            <div class="filters">
-              <label
-                >Find service<input
-                  id="search"
-                  type="search"
-                  placeholder="Name or responsible agency" /></label
-              ><label
-                >Submitted<select id="month">
-                  <option value="all">All 2025</option>
-                </select></label
-              ><button id="download" class="secondary">Export selection</button>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Service / responsible agency</th>
-                  <th>Requests</th>
-                  <th>Open</th>
-                  <th>Closed within 30 days</th>
-                  <th>Unknown outcome</th>
-                </tr>
-              </thead>
-              <tbody id="service-rows"></tbody>
-            </table>
-          </div>
-          <div class="table-pagination">
-            <span id="page-count"></span
-            ><button id="more-services" class="secondary">Show 25 more</button>
-          </div>
-          <p class="metric-note">
-            The 30-day rate uses known outcomes only. Open counts refer to this
-            2025 cohort, not all Calgary requests. Select a service for
-            denominators and uncertainty bounds. No City service-level target is
-            implied.
-          </p>
-        </section>
-        <section id="quality" class="view" aria-labelledby="quality-title">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">QUALITY REVIEW</p>
-              <h1 id="quality-title">Outcome quality</h1>
-            </div>
-            <span class="tag">SOURCE VALUES RETAINED</span>
-          </div>
-          <div id="reconciliation" class="reconciliation"></div>
-          <div class="quality-columns">
-            <section>
-              <h2>Outcome eligibility</h2>
-              <div id="quality-bars"></div>
-              <p class="metric-note">
-                Duplicate-labelled requests retain their unique source IDs.
-                Unmapped statuses and contradictory status/date pairs are
-                excluded from the 30-day outcome denominator, not silently
-                converted into successful closures.
-              </p>
-            </section>
-            <section>
-              <h2>Published statuses</h2>
-              <div id="status-list"></div>
-              <h2 class="subheading">Quarantine</h2>
-              <p id="quarantine-summary"></p>
-              <p class="metric-note">
-                Malformed dates, missing keys and conflicting versions are
-                quarantined. The committed real snapshot has no rejected rows;
-                deliberate failure fixtures are tested separately.
-              </p>
-            </section>
-          </div>
-          <h2>Source records needing outcome review</h2>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Request</th>
-                  <th>Status</th>
-                  <th>Closed date</th>
-                  <th>Reason</th>
-                  <th>Service</th>
-                </tr>
-              </thead>
-              <tbody id="quality-examples"></tbody>
-            </table>
-          </div>
-        </section>
-        <section id="lineage" class="view" aria-labelledby="lineage-title">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">DBT MODEL GRAPH</p>
-              <h1 id="lineage-title">Model dependencies</h1>
-            </div>
-            <p class="scope">Dependencies read from the actual dbt manifest.</p>
-          </div>
-          <div id="lineage-graph" class="lineage-graph"></div>
-          <div
-            class="lineage-detail"
-            id="lineage-detail"
-            aria-live="polite"
-          ></div>
-          <section class="contract-section">
-            <h2>Contract boundaries</h2>
-            <dl>
-              <div>
-                <dt>Source</dt>
-                <dd>
-                  One public service request per unique request ID. Ten selected
-                  fields; address and precise coordinates are not requested.
-                </dd>
-              </div>
-              <div>
-                <dt>Revision ledger</dt>
-                <dd>
-                  Latest accepted source update wins. Equal timestamps with
-                  different values require review. Old arrivals remain in
-                  history without regressing current state.
-                </dd>
-              </div>
-              <div>
-                <dt>Incremental fact</dt>
-                <dd>
-                  One current row per request. Arrival sequence drives updates
-                  so old source timestamps cannot hide a late request.
-                </dd>
-              </div>
-              <div>
-                <dt>Published metric</dt>
-                <dd>
-                  Service × submission month. Explicit known-outcome
-                  denominator, calendar-day closure duration and unknown-outcome
-                  bounds.
-                </dd>
-              </div>
-            </dl>
-          </section>
-        </section>
-        <section id="recovery" class="view" aria-labelledby="recovery-title">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">REPLAY &amp; RECOVERY</p>
-              <h1 id="recovery-title">Refresh verification</h1>
-            </div>
-            <span class="tag">DELIBERATE TEST FIXTURES</span>
-          </div>
-          <p class="recovery-intro">
-            These checks execute the ingestion ledger and actual dbt builds
-            against small, isolated fixtures. They do not represent historical
-            City revisions or production incidents.
-          </p>
-          <div id="recovery-checks"></div>
-          <div class="recovery-footer">
-            <h2>Safe publication</h2>
-            <p>
-              A refresh validates every page before it publishes an atomic
-              manifest. Previously accepted files are immutable. Ingestion
-              freezes the exact bytes it hashes, then commits version history,
-              quarantine, current state and batch audit in one transaction.
-            </p>
-            <a href="../reports/recovery-validation.json"
-              >Open machine-readable results</a
-            >
-          </div>
-        </section>
-        <section id="phones" class="view" aria-labelledby="phones-title">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">CONTACT CENTRE</p>
-              <h1 id="phones-title">Fewer calls, but more callers giving up</h1>
-            </div>
-            <p class="scope" id="phones-scope"></p>
-          </div>
-          <div class="totals" id="phones-totals"></div>
-          <section class="arrivals" aria-labelledby="gaveup-title">
-            <div class="chart-heading">
-              <h2 id="gaveup-title">Calls each month, and the share that hung up</h2>
-              <p class="phone-key"><span></span>Answered <span></span>Gave up</p>
-            </div>
-            <div id="phones-months"></div>
-          </section>
-          <div class="phone-split">
-            <section aria-labelledby="staff-title">
-              <h2 id="staff-title">How many agents would it take?</h2>
-              <p>Set how long a call takes and how many callers you can accept losing. The table uses 2022 call volumes.</p>
-              <form id="staff-form">
-                <label>Minutes per call, with notes<input name="handle" type="number" min="1" max="30" step="0.5" value="6" /></label>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>What, and who deals with it</th><th>Requests</th><th>Still open</th><th>Done in 30 days</th><th>Can’t tell</th></tr></thead>
+            <tbody id="service-rows"></tbody>
+          </table>
+        </div>
+        <div class="more"><span id="page-count"></span><button id="more-services">Show 25 more</button></div>
+        <p>“Done” is when the City closed it. Some can’t be told, so they’re counted on their own and left out of the percentage.</p>
+      </section>
+      <section id="phones" class="view" aria-labelledby="phones-title">
+        <h1 id="phones-title">Fewer calls, and more people giving up</h1>
+        <p id="phones-scope"></p>
+        <div class="totals" id="phones-totals"></div>
+        <h2 id="gaveup-title">Calls each month</h2>
+        <p class="phone-key"><span></span>Answered <span></span>Gave up waiting</p>
+        <div id="phones-months"></div>
+        <div class="two">
+          <section class="card" aria-labelledby="staff-title">
+            <h2 id="staff-title">How many people would it take?</h2>
+            <p>Change these four numbers. The calls are from 2022.</p>
+            <form id="staff-form">
+                <label>Minutes per call, with the notes after<input name="handle" type="number" min="1" max="30" step="0.5" value="6" /></label>
                 <label>Hours the line is busy<input name="open" type="number" min="1" max="24" step="1" value="14" /></label>
-                <label>Callers giving up, at most (%)<input name="limit" type="number" min="1" max="50" step="1" value="5" /></label>
-                <label>Paid time off the phones (%)<input name="shrink" type="number" min="0" max="60" step="1" value="30" /></label>
+                <label>Most you’d let give up (%)<input name="limit" type="number" min="1" max="50" step="1" value="5" /></label>
+                <label>Paid time not on calls (%)<input name="shrink" type="number" min="0" max="60" step="1" value="30" /></label>
               </form>
-              <div class="table-wrap"><table><thead><tr><th>Day</th><th>Calls</th><th>On the phones</th><th>On shift</th><th>Average wait</th></tr></thead><tbody id="staff-rows"></tbody></table></div>
-              <p id="staff-note" aria-live="polite"></p>
-            </section>
-            <section aria-labelledby="ahead-title">
-              <h2 id="ahead-title">Expected calls, next four weeks</h2>
-              <div id="phones-ahead"></div>
-              <p id="phones-test"></p>
-            </section>
-          </div>
-        </section>
-      </main>
-    </div>
-    <dialog id="service-detail" aria-labelledby="detail-title">
-      <div class="drawer-head">
-        <p class="eyebrow">SERVICE COHORT</p>
-        <button id="close-detail" aria-label="Close service detail">×</button>
-      </div>
-      <div id="detail-content"></div>
-    </dialog>
+            <div class="table-wrap"><table><thead><tr><th>Day</th><th>Calls</th><th>On the phones</th><th>On shift</th><th>Usual wait</th></tr></thead><tbody id="staff-rows"></tbody></table></div>
+            <p id="staff-note" aria-live="polite"></p>
+          </section>
+          <section class="card" aria-labelledby="ahead-title">
+            <h2 id="ahead-title">The next four weeks</h2>
+            <div id="phones-ahead"></div>
+            <p id="phones-test"></p>
+          </section>
+        </div>
+      </section>
+      <section id="quality" class="view" aria-labelledby="quality-title">
+        <h1 id="quality-title">The odd ones</h1>
+        <p>Some records don’t make sense, like one that’s still open but has a closing date. They’re kept, and marked, not quietly fixed.</p>
+        <div id="reconciliation" class="totals"></div>
+        <div class="two">
+          <section class="card"><h2>Can you tell what happened?</h2><div id="quality-bars"></div></section>
+          <section class="card"><h2>What the City calls them</h2><div id="status-list"></div><p id="quarantine-summary"></p></section>
+        </div>
+        <h2>Some of them</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Number</th><th>Marked</th><th>Closed on</th><th>What’s odd</th><th>About</th></tr></thead>
+            <tbody id="quality-examples"></tbody>
+          </table>
+        </div>
+      </section>
+      <section id="lineage" class="view" aria-labelledby="lineage-title">
+        <h1 id="lineage-title">How it’s made</h1>
+        <p>The numbers on the first page come from the right-hand side. Follow the lines back to see where they came from. Pick a box to see what’s in it.</p>
+        <div id="lineage-graph" class="lineage-graph"></div>
+        <div class="card" id="lineage-detail" aria-live="polite"></div>
+      </section>
+      <section id="recovery" class="view" aria-labelledby="recovery-title">
+        <h1 id="recovery-title">What was checked</h1>
+        <p>Each of these was really run, on small made-up records, because the tricky cases don’t come up often enough on their own.</p>
+        <div id="recovery-checks" class="card"></div>
+        <p>A new download has to be complete before it replaces the old one. If it isn’t, nothing changes. <a href="../reports/recovery-validation.json">The results as a file</a></p>
+      </section>
+      <footer>Requests and calls published by <a href="https://data.calgary.ca/Services-and-Amenities/311-Service-Requests/iahh-g8bj">the City of Calgary</a>. This is an independent project, not the City’s. <a href="../reports/service-month.csv" download>Every month as a CSV</a></footer>
+    </main>
+    <dialog id="service-detail" aria-labelledby="detail-title"><button id="close-detail">Close</button><div id="detail-content"></div></dialog>
     <script src="review-data.js"></script>
     <script src="recovery-data.js"></script>
     <script src="phone-data.js"></script>

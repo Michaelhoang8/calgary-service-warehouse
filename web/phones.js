@@ -33,16 +33,16 @@
 
   const $ = (id) => document.getElementById(id), n = (x) => Math.round(x).toLocaleString("en-CA"), pct = (x) => `${Math.round(x * 100)}%`;
   const first = data.years.find((y) => y.year === 2016), last = data.years.at(-1);
-  $("phones-scope").innerHTML = `${n(data.source.calls)} calls to the main line,<br>${data.source.first} to ${data.source.last}.`;
+  $("phones-scope").innerHTML = `${n(data.source.calls)} calls to the main line, from ${data.source.first} to ${data.source.last}.`;
   $("phones-totals").innerHTML = [
     ["Calls in 2016", n(first.offered), `${pct(first.gave_up)} gave up`], ["Calls in 2022", n(last.offered), `${pct(last.gave_up)} gave up, to 7 December`],
-    ["Average wait, 2022", `${(last.wait / 60).toFixed(1)} min`, `${(first.wait / 60).toFixed(1)} min in 2016`], ["Callers hold for about", `${Math.round(data.patience / 60)} min`, "estimated average before hanging up"],
+    ["Usual wait, 2022", `${(last.wait / 60).toFixed(1)} min`, `${(first.wait / 60).toFixed(1)} min in 2016`], ["People hold for about", `${Math.round(data.patience / 60)} min`, "before they hang up"],
   ].map(([label, value, note]) => `<div><p class="total-label">${label}</p><p class="total-value">${value}</p><p class="total-note">${note}</p></div>`).join("");
 
   const W = 1080, H = 250, most = Math.max(...data.months.map((m) => m[1])), step = (W - 44) / data.months.length, y = (v) => 210 - (v / most) * 180;
   $("phones-months").innerHTML = `<svg class="phone-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Calls per day fell by about a quarter while the share giving up rose from ${pct(first.gave_up)} to ${pct(last.gave_up)}">${data.months.map(([month, calls, gone, wait], i) => {
     const x = 44 + i * step, lost = calls * gone;
-    return `<g><title>${month}: ${n(calls)} calls, ${pct(gone)} gave up, average wait ${wait} s</title><rect x="${x}" y="${y(calls - lost)}" width="${step - 1.5}" height="${210 - y(calls - lost)}" fill="#087b82"/><rect x="${x}" y="${y(calls)}" width="${step - 1.5}" height="${y(calls - lost) - y(calls)}" fill="#d98324"/></g>${month.endsWith("-01") ? `<text x="${x}" y="230">${month.slice(0, 4)}</text>` : ""}`;
+    return `<g><title>${month}: ${n(calls)} calls, ${pct(gone)} gave up, average wait ${wait} s</title><rect x="${x}" y="${y(calls - lost)}" width="${step - 1.5}" height="${210 - y(calls - lost)}" fill="#17633a"/><rect x="${x}" y="${y(calls)}" width="${step - 1.5}" height="${y(calls - lost) - y(calls)}" fill="#c91f26"/></g>${month.endsWith("-01") ? `<text x="${x}" y="230">${month.slice(0, 4)}</text>` : ""}`;
   }).join("")}<text x="38" y="${y(80000) + 4}" text-anchor="end">80k</text><text x="38" y="${y(40000) + 4}" text-anchor="end">40k</text></svg>`;
 
   const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -58,7 +58,7 @@
     });
     $("staff-rows").innerHTML = plan.map((p, i) => `<tr><td>${DAYS[i]}</td><td>${n(p.calls)}</td><td>${p.agents}</td><td>${p.shift}</td><td>${p.wait < 60 ? `${Math.round(p.wait)} s` : `${(p.wait / 60).toFixed(1)} min`}</td></tr>`).join("");
     const busy = plan.reduce((a, b) => (b.calls > a.calls ? b : a));
-    $("staff-note").textContent = `On the busiest day, getting from ${pct(last.gave_up)} giving up to ${f.limit}% takes about ${busy.agents - busy.now} more agents on the phones at once (${busy.now} to ${busy.agents}). Calls are spread evenly over the busy hours, so a real roster needs more at peaks. Minutes per call and busy hours are your assumptions; the City does not publish them.`;
+    $("staff-note").textContent = `On the busiest day, getting from ${pct(last.gave_up)} giving up to ${f.limit}% takes about ${busy.agents - busy.now} more people on the phones at once (${busy.now} to ${busy.agents}). It spreads the calls evenly over the day, so you’d need more at the busiest times. The City doesn’t say how long calls take or which hours are busy, so those are yours to guess.`;
   }
   $("staff-form").addEventListener("input", staff);
   $("staff-form").addEventListener("submit", (e) => e.preventDefault());
@@ -67,8 +67,8 @@
   const top = Math.max(...data.forecast.map((d) => d[1]));
   $("phones-ahead").innerHTML = `<svg class="phone-chart" viewBox="0 0 520 210" role="img" aria-label="Forecast calls per day">${data.forecast.map(([day, calls], i) => {
     const h = (calls / top) * 150, x = i * 18.5, when = new Date(`${day}T12:00`), monday = when.getDay() === 1;
-    return `<g><title>${when.toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric" })}: ${n(calls)}</title><rect x="${x}" y="${170 - h}" width="15.500" height="${h}" fill="${[0, 6].includes(when.getDay()) ? "#9cc9cb" : "#087b82"}"/></g>${monday ? `<text x="${x}" y="190">${when.toLocaleDateString("en-CA", { month: "short", day: "numeric" })}</text>` : ""}`;
+    return `<g><title>${when.toLocaleDateString("en-CA", { weekday: "long", month: "long", day: "numeric" })}: ${n(calls)}</title><rect x="${x}" y="${170 - h}" width="15.500" height="${h}" fill="${[0, 6].includes(when.getDay()) ? "#f2b51d" : "#c91f26"}"/></g>${monday ? `<text x="${x}" y="190">${when.toLocaleDateString("en-CA", { month: "short", day: "numeric" })}</text>` : ""}`;
   }).join("")}</svg>`;
   const b = data.backtest;
-  $("phones-test").innerHTML = `The forecast starts from the last day on file. Tested four weeks ahead from the first of every month, it was off by <strong>${pct(b.steady.error)}</strong> in 2018 and 2019, against ${pct(b.steady.simple_error)} for averaging the last four weeks. In the pandemic it was off by ${pct(b.pandemic.error)}, and since by ${pct(b.recent.error)}. Holidays dip because offices close.`;
+  $("phones-test").innerHTML = `This starts from the last day on the list. Tested the same way from the first of every month, it was off by <strong>${pct(b.steady.error)}</strong> in 2018 and 2019, against ${pct(b.steady.simple_error)} for averaging the last four weeks. In the pandemic it was off by ${pct(b.pandemic.error)}, and since by ${pct(b.recent.error)}. Weekends are in yellow.`;
 })(typeof window === "undefined" ? globalThis : window);

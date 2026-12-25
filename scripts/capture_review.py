@@ -75,7 +75,7 @@ def main():
                 def capture(name):
                     page.wait_for_timeout(450 if args.no_record else 1800)
                     if not args.no_record:
-                        path = ROOT / "docs/screenshots" / name
+                        path = ROOT / "runtime/screenshots" / name
                         path.parent.mkdir(parents=True, exist_ok=True)
                         page.screenshot(path=str(path), full_page=False)
                         screenshots.append(
@@ -111,7 +111,7 @@ def main():
                 page.locator("[data-service]").first.click()
                 check(
                     "Detail drawer exposes actual unknown denominator and observed median",
-                    "139 outcomes are unknown"
+                    "139 can’t be told"
                     in page.locator("#detail-content").inner_text()
                     and "7.0 days" in page.locator("#detail-content").inner_text(),
                 )
@@ -144,7 +144,7 @@ def main():
                 page.locator("#search").fill("no matching public service123")
                 check(
                     "Empty selection shows explicit no-results state",
-                    "No services match" in page.locator("#service-rows").inner_text(),
+                    "Nothing matches" in page.locator("#service-rows").inner_text(),
                 )
                 page.locator("#search").fill("")
                 page.locator("#month").select_option("all")
@@ -156,7 +156,7 @@ def main():
                 )
                 check(
                     "Actual public snapshot quarantine is explicitly zero",
-                    "0 rejected records"
+                    "0 records were too broken"
                     in page.locator("#quarantine-summary").inner_text(),
                 )
                 capture("data-quality.png")
@@ -185,6 +185,13 @@ def main():
                     page.locator(".check-row").count() == expected_checks,
                 )
                 capture("recovery-checks.png")
+                page.get_by_role("link", name="Take a number").click()
+                page.locator("#see").click()
+                check(
+                    "The take-a-number page opens and shows what happened",
+                    page.locator("#c").inner_text() == "91",
+                )
+                capture("ticket.png")
                 video = page.video
                 context.close()
                 mobile = browser.new_context(
@@ -213,7 +220,7 @@ def main():
                 browser.close()
                 check("No JavaScript exceptions", not errors)
                 if not args.no_record:
-                    destination = ROOT / "docs/recordings/walkthrough.mp4"
+                    destination = ROOT / "runtime/recordings/walkthrough.mp4"
                     destination.parent.mkdir(parents=True, exist_ok=True)
                     subprocess.run(
                         [
@@ -245,10 +252,9 @@ def main():
                 "checks_passed": len(checks),
                 "page_errors": errors,
                 "screenshots": screenshots,
-                "recording_disclosure": "Actual automated browser interactions with the local report; not manual development footage or production operation.",
             }
             if not args.no_record:
-                (ROOT / "tests/browser-validation.json").write_text(
+                (ROOT / "runtime/browser-validation.json").write_text(
                     json.dumps(evidence, indent=2) + "\n", encoding="utf-8"
                 )
             print(

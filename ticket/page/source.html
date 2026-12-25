@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Take a number</title>
+<style>
+@font-face{font-family:Lobster;src:url(data:font/woff2;base64,@@SHOW@@)}
+@font-face{font-family:Work;src:url(data:font/woff2;base64,@@TEXT@@);font-weight:100 900}
+@font-face{font-family:Digits;src:url(data:font/woff2;base64,@@DIGITS@@)}
+:root{--red:#c91f26;--dark:#2b1712;--mustard:#f2b51d;--ham:#f8c9bd;--white:#fffefb}
+*{box-sizing:border-box}
+body{margin:0;color:var(--dark);font:450 18px/1.5 Work,sans-serif;overflow-x:hidden;background:var(--white)}
+h1,h2{font-family:Lobster,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(54px,9vw,118px);color:var(--red)}
+h2{font-size:clamp(36px,5vw,62px);color:var(--red)}
+p{margin:12px 0 0;max-width:62ch}
+section{padding:48px max(18px,calc(50vw - 580px))}
+/* glazed tiles with a check border */
+#top{padding-top:22px;background:linear-gradient(#ecefe9 3px,#0000 3px) 0 0/100% 62px,linear-gradient(90deg,#ecefe9 3px,#0000 3px) 0 0/124px 100%,#fbfcf8}
+.check{height:36px;background:repeating-conic-gradient(var(--red) 0 25%,#fff 0 50%) 0 0/36px 36px}
+#shop{display:grid;grid-template-columns:330px minmax(0,1fr);gap:40px;align-items:start;margin-top:20px}
+#machine{position:relative;padding-top:0}
+#machine svg{width:100%;display:block}
+#paper{background:var(--ham);margin:-34px 34px 0;padding:44px 20px 22px;position:relative;text-align:center;box-shadow:0 10px 18px #2b171233;clip-path:polygon(0 0,100% 0,100% calc(100% - 9px),95% 100%,90% calc(100% - 9px),85% 100%,80% calc(100% - 9px),75% 100%,70% calc(100% - 9px),65% 100%,60% calc(100% - 9px),55% 100%,50% calc(100% - 9px),45% 100%,40% calc(100% - 9px),35% 100%,30% calc(100% - 9px),25% 100%,20% calc(100% - 9px),15% 100%,10% calc(100% - 9px),5% 100%,0 calc(100% - 9px))}
+label{font-weight:700;display:block}
+select{font:700 17px Work,sans-serif;color:var(--dark);width:100%;padding:10px 8px;border:2px solid var(--dark);border-radius:4px;background:#fff;margin:6px 0 14px;cursor:pointer}
+#paper b{font:400 30px/1.1 Lobster,serif;display:block}
+#signs{background:#1b1210;border-radius:12px;padding:10px 26px;border:7px solid #4a302a;box-shadow:0 12px 24px #2b171244}
+.sign{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:15px 0;color:#fff;border-bottom:1px solid #ffffff26}
+.sign:last-child{border:0}
+.sign span{font-weight:650;font-size:19px;line-height:1.3}
+.sign div{position:relative;font:400 clamp(38px,5.4vw,64px)/1 Digits,monospace;color:#ff3b30;text-align:right;letter-spacing:.02em;min-width:2.6em;min-height:1em}
+.sign div::before{content:"888";position:absolute;right:0;color:#ffffff12}
+.sign.true div{color:#5dff8a}
+.sign small{display:block;font-size:16px;font-weight:450;margin:2px 0 0;opacity:.9}
+button{font:700 17px/1 Work,sans-serif;color:#fff;background:var(--red);border:0;border-radius:6px;padding:14px 20px;cursor:pointer}
+:focus-visible{outline:4px solid var(--mustard);outline-offset:2px}
+input[type=range]{appearance:none;width:100%;height:42px;background:none;margin:2px 0 0;display:block;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:8px;background:var(--dark);border-radius:4px}
+input[type=range]::-moz-range-track{height:8px;background:var(--dark);border-radius:4px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:30px;height:38px;margin-top:-15px;border-radius:5px;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 2px var(--dark)}
+input[type=range]::-moz-range-thumb{width:24px;height:32px;border-radius:5px;background:var(--red);border:3px solid #fff;box-shadow:0 0 0 2px var(--dark)}
+#when{font:400 30px/1.1 Lobster,serif;color:var(--dark);margin-top:22px}
+.ham{background:var(--ham)}
+.mustard{background:var(--mustard)}.mustard h2{color:var(--dark)}
+#line{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:5px;margin-top:24px}
+#line i{font:700 clamp(11px,1.25vw,16px)/1 Work,sans-serif;font-style:normal;text-align:center;padding:14px 0 12px;background:#fff;border-top:5px solid #1f8a4c;font-variant-numeric:tabular-nums}
+#line i.wait{background:var(--red);color:#fff;border-color:#7d0f14}
+.key{display:flex;gap:8px 28px;flex-wrap:wrap;margin-top:14px;font-weight:600}
+.key span::before{content:"";display:inline-block;width:16px;height:20px;background:#fff;border-top:4px solid #1f8a4c;margin-right:9px;vertical-align:-4px}
+.key .w::before{background:var(--red);border-color:#7d0f14}
+#chart{width:100%;height:330px;display:block;margin-top:20px}
+#bars{display:grid;gap:16px;margin-top:24px;max-width:900px}
+#bars>div>b{font-size:19px}
+.bar{display:flex;height:58px;margin-top:6px}
+.bar i{font-style:normal;font-weight:700;display:flex;align-items:center;padding-left:14px;min-width:0;white-space:nowrap;overflow:hidden}
+.bar i:nth-child(n+2){padding-left:9px}
+.bar .r{background:#17633a;color:#fff}.bar .u{background:#fff}.bar .n{background:var(--red);color:#fff}
+ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px;max-width:66ch}
+.note{font-size:15.5px;max-width:78ch;margin-top:26px}
+a{color:inherit}
+@media(max-width:860px){#shop{grid-template-columns:minmax(0,1fr);gap:22px}#machine{max-width:330px;margin:auto}#machine,#signs{min-width:0;width:100%}#line{grid-template-columns:repeat(10,minmax(0,1fr))}#signs{padding:6px 16px}.sign span{font-size:17px}section{padding-block:34px}#chart{height:260px}}
+</style>
+<main>
+<section id="top">
+<h1>Take a number</h1>
+<p>You’ve told the city about something. When will it be sorted? You could ask the people who’ve already been served. That’s the mistake.</p>
+<div id="shop">
+<div id="machine">
+<svg viewBox="0 0 330 250" aria-hidden="true"><path d="M20 246V130A135 118 0 0 1 290 118Q318 122 318 160V212Q318 226 304 226H120L96 246Z" fill="#c91f26"/><path d="M20 246V130A135 118 0 0 1 290 118" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="7"/><circle cx="152" cy="138" r="80" fill="#fff"/><circle cx="152" cy="138" r="80" fill="none" stroke="#7d0f14" stroke-width="6"/><text x="152" y="124" text-anchor="middle" font-family="Lobster" font-size="35" fill="#c91f26">Take a</text><text x="152" y="162" text-anchor="middle" font-family="Lobster" font-size="35" fill="#c91f26">number</text><rect x="60" y="218" width="212" height="13" rx="6" fill="#7d0f14"/></svg>
+<div id="paper"><label for="kind">I reported</label><select id="kind"></select><label for="day" id="today"></label><input id="day" type="range" min="45" max="364" step="1" value="120"></div>
+</div>
+<div>
+<div id="signs" aria-live="polite">
+<div class="sign"><span>Ask the ones who’ve been served<small>8 in 10 were done within this many days</small></span><div id="a"></div></div>
+<div class="sign"><span>Count everyone in the line too<small id="bsay"></small></span><div id="b"></div></div>
+<div class="sign true"><span>What really happened<small id="csay"></small></span><div id="c"></div></div>
+</div>
+<button id="see" style="margin-top:16px">Wait and see</button>
+<p id="say"></p>
+</div>
+</div>
+</section>
+<div class="check"></div>
+<section class="ham">
+<h2>Look who’s still in line</h2>
+<p id="who"></p>
+<div id="line" aria-hidden="true"></div>
+<div class="key"><span>Done, after this many days</span><span class="w">Still waiting, so far</span></div>
+<p>The quick ones finish first. So early on, the finished pile is nearly all quick ones, and the slow ones are standing right there in the line, uncounted.</p>
+<svg id="chart" role="img" aria-label="Share done by each day, three ways"></svg>
+</section>
+<section class="mustard">
+<h2>Does it work?</h2>
+<p id="tries"></p>
+<div id="bars"></div>
+<p id="fair"></p>
+</section>
+<div class="check"></div>
+<section>
+<h2>Where this gets used</h2>
+<ul>
+<li><b>Promising a date.</b> Repairs, refunds, deliveries, support tickets. Anything where some are done and some aren’t yet.</li>
+<li><b>How long customers stay.</b> The ones who’ve left had short stays. The loyal ones haven’t left yet.</li>
+<li><b>Medicine.</b> It’s how doctors work out how long patients live, when many of them are happily still alive.</li>
+</ul>
+<p class="note" id="notes"></p>
+</section>
+</main>
+<script id="tickets" type="text/plain">@@TICKETS@@</script>
+<script id="data" type="application/json">@@DATA@@</script>
+<script type="module">
+@@CODE@@
+</script>
+</html>

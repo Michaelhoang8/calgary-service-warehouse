@@ -35,7 +35,7 @@ METADATA = "https://data.calgary.ca/api/views/iahh-g8bj.json"
 
 def fetch(url):
     request = Request(
-        url, headers={"User-Agent": "CalgaryServiceWarehouse/1.0 public-data portfolio"}
+        url, headers={"User-Agent": "CalgaryServiceWarehouse/1.0"}
     )
     with urlopen(request, timeout=120) as response:
         return response.read()

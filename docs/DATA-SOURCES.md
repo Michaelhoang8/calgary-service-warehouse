@@ -25,3 +25,9 @@ The API does not expose a database transaction spanning all pages. Stable keyset
 ## Phone queue records
 
 `data/phones/calgary-311-calls.csv.gz` holds daily totals for the main 311 queue (`ccc_311_calgary_script`): calls offered, answered and abandoned, and the average wait of answered calls. It covers 2,626 days from 2015-09-14 to 2022-12-07; 16 days, mostly in 2017 and 2021, are missing from the source and are left missing. The City of Calgary published the original dataset under its Open Data Terms. This copy was taken from a [public analysis repository](https://github.com/SyedTauhidUllahShah/311_call_analysis) and reduced to one queue and five columns; no caller information was ever included.
+
+## Take a number
+
+`ticket/results.json` and `ticket/tickets.bin` are written by `python -m ticket.waiting` from the same requests. Ones marked as duplicates are left out, and the 1,105 that are open with a closing date count as open. For each morning, only requests that had come in by then are used, and one counts as finished only if its closing date had passed. "What really happened" is worked out the same way from the list as it stood on 27 November 2026. The method is from E. L. Kaplan and P. Meier, "Nonparametric Estimation from Incomplete Observations", 1958.
+
+The page's fonts are Lobster, Work Sans and DSEG, under the SIL Open Font License, with the texts in `ticket/page`.
